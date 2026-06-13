@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management Application</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+            padding:20px;
+        }
+
+        .container{
+            max-width:800px;
+            margin:auto;
+        }
+
+        h1{
+            text-align:center;
+            color:#333;
+            margin-bottom:20px;
+        }
+
+        .task-card{
+            background:white;
+            padding:20px;
+            margin-bottom:15px;
+            border-radius:10px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .task-card h3{
+            color:#222;
+            margin-bottom:10px;
+        }
+
+        .task-card p{
+            margin-bottom:10px;
+            color:#555;
+        }
+
+        .completed{
+            color:green;
+            font-weight:bold;
+        }
+
+        .pending{
+            color:red;
+            font-weight:bold;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:8px 15px;
+            text-decoration:none;
+            border-radius:5px;
+            color:white;
+            margin-right:5px;
+        }
+
+        .edit{
+            background:orange;
+        }
+
+        .delete{
+            background:red;
+        }
+
+        .complete{
+            background:green;
+        }
+
+        .add-task{
+            display:block;
+            width:200px;
+            margin:20px auto;
+            text-align:center;
+            background:#007bff;
+            color:white;
+            padding:10px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .empty{
+            text-align:center;
+            color:#666;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Task Management Application</h1>
+
+    <a href="/add/" class="add-task">+ Add New Task</a>
+
+    {% for task in tasks %}
+
+    <div class="task-card">
+
+        <h3>{{ task.title }}</h3>
+
+        <p>{{ task.description }}</p>
+
+        {% if task.completed %}
+            <p class="completed">✅ Completed</p>
+        {% else %}
+            <p class="pending">❌ Pending</p>
+        {% endif %}
+
+        <a href="#" class="btn edit">Edit</a>
+        <a href="#" class="btn delete">Delete</a>
+
+        {% if not task.completed %}
+            <a href="#" class="btn complete">Mark Complete</a>
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h3>No Tasks Available</h3>
+        <p>Create your first task.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
